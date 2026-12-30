@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoard Co-work</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <span class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 19 10 5h6L8 19zm10 1 6-10 6 10z"/></svg> Hoard Co-work</span>
+  <span class="crumb">/</span> <span class="title">My canvas</span>
+  <button id="history">Run history</button>
+  <button id="add" class="primary">＋ Note</button>
+</header>
+<main id="canvas" aria-label="Workspace canvas">
+  <div id="world"></div>
+  <section id="empty" hidden>
+    <div class="paper"><i></i><i></i><i></i></div>
+    <h1>What are you working on?</h1>
+    <p>Collect notes here, then select the ones you want to send together.</p>
+    <button id="first">Create a note</button>
+  </section>
+</main>
+<nav aria-label="Zoom"><button id="less" aria-label="Zoom out">−</button><button id="reset" title="Reset view">100%</button><button id="more" aria-label="Zoom in">＋</button></nav>
+<form id="ask">
+  <textarea id="prompt" rows="2" placeholder="Ask about your selection or start with a question…" aria-label="Prompt" required></textarea>
+  <div class="controls"><select id="agent" aria-label="Agent"></select><span id="selection"></span><button class="primary" id="send">Send ↑</button></div>
+</form>
+<footer id="status" role="status"></footer>
+<dialog id="editor">
+  <form id="edit">
+    <strong id="label">New note</strong>
+    <textarea id="body" aria-label="Note text" rows="9" maxlength="50000" required></textarea>
+    <div class="controls"><button type="button" id="remove">Remove</button><button type="button" id="close">Cancel</button><button class="primary">Save</button></div>
+  </form>
+</dialog>
+<dialog id="log"><button id="dismiss">Close</button><strong>Run history</strong><div id="entries"></div></dialog>
+</body>
+</html>
